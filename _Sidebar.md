@@ -1,1 +1,0 @@
-[Buid ROVIO](https://github.com/katafoxi/rovio2/wiki/Build-ROVIO)
