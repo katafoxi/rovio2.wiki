@@ -9,5 +9,10 @@ converter [gopro_mp4_to_rosbag](https://github.com/AutonomousFieldRoboticsLab/go
 
 kalibr_imu [allan_variance_ros](https://github.com/ori-drs/allan_variance_ros) дает сделать `imu.yaml` - файл с результатами калибровки шумов IMU-датчика.
 
-kalibr_cam [Kalibr_for_rs_imu_cam](https://github.com/JzHuai0108/kalibr) для rs-камеры с imu дает сделать `gopro10_cam0.yaml` - файл с данными калибровки камеры.
+kalibr_cam [Kalibr for gs/rs_imu_cam](https://github.com/ethz-asl/kalibr) для gs-камеры (Global Shutter).
+
+kalibr_cam [Kalibr_for_rs_imu_cam](https://github.com/JzHuai0108/kalibr) форк для rs-камеры с imu дает сделать `gopro10_cam0.yaml` - файл с данными калибровки камеры.
+ 
+[О разницах камер GS и RS](https://cctvlens.ru/publications/global-shutter-vs-rolling-shutter-podrobnyj-razbor/).
+
 
