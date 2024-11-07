@@ -1,0 +1,28 @@
+[1](https://stackoverflow.com/questions/12333993/grayscale-streaming-from-raw-video-using-ffmpeg)
+
+CV_8UC1 – означает тип изображения: 8-битное 1 канальное unsigned char. Типы матриц определяются по следующей формуле:
+CV_<S|U|F>CГде bit depth характеризует количество бит на глубину. S=signed, U=unsigned, F=float. А number of channels – количество каналов.
+
+```bash
+ffmpeg -i VTS_05_1.VOB -pix_fmt gray -vcodec rawvideo -f yuv4mpegpipe - | ffmpeg -y -f yuv4mpegpipe -i - -vcodec ros out.avi
+```
+
+original
+```bash
+ffmpeg -nostdin -threads 1 -i 'udp://@0.0.0.0:8554?overrun_nonfatal=1&fifo_size=50000000' -f:v mpegts -fflags nobuffer -vf format=yuv420p -f v4l2 /dev/video42
+```
+
+```bash
+ffmpeg -nostdin -threads 1 -i 'udp://@0.0.0.0:8554?overrun_nonfatal=1&fifo_size=50000000' -f:v mpegts -fflags nobuffer -vf format=yuv420p -f v4l2 /dev/video42
+```
+
+[9.20 libxvid](https://ffmpeg.org/ffmpeg-codecs.html#toc-libxvid)
+
+Оболочка энкодера Xvid MPEG-4 Part 2.
+
+Этот кодировщик требует наличия заголовков и библиотеки libxvidcore во время настройки. Вам нужно явно настроить сборку с помощью --enable-libxvid --enable-gpl.
+
+
+ffmpeg -nostdin -threads 1 -i 'udp://@0.0.0.0:8554?overrun_nonfatal=1&fifo_size=50000000' --enable-libxvid flags "gray" -f:v mpegts -fflags nobuffer  -vf format=gray  -f v4l2 /dev/video42
+
+
